@@ -9,7 +9,7 @@
 # ---------------------------------------------------------------------------
 # Single source of truth for the pinned base (multi-arch index digest).
 # Update when intentionally pulling upstream base-image updates (Python patch bumps, rebuilds, or security fixes).
-ARG PYTHON_BASE=python:3.14.10-slim@sha256:930e1abba7c4e8f96ed93e8012c35d174d7732752731bbd5e8e757d7ec6f3966
+ARG PYTHON_BASE=python:3.14.10-slim@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604
 
 FROM ${PYTHON_BASE} AS deps
 
