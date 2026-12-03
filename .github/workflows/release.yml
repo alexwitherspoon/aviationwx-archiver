@@ -76,7 +76,10 @@ jobs:
         run: |
           VERSION="${{ needs.resolve-version.outputs.version }}"
           echo "VERSION=${VERSION}" >> $GITHUB_OUTPUT
-          echo "VERSION_NUM=${VERSION#v}" >> $GITHUB_OUTPUT
+          VERSION_NUM="${VERSION#v}"
+          echo "VERSION_NUM=${VERSION_NUM}" >> $GITHUB_OUTPUT
+          echo "VERSION_MAJOR_MINOR=$(echo "${VERSION_NUM}" | cut -d. -f1,2)" >> $GITHUB_OUTPUT
+          echo "VERSION_MAJOR=$(echo "${VERSION_NUM}" | cut -d. -f1)" >> $GITHUB_OUTPUT
 
       - name: Set up QEMU
         uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
@@ -96,10 +99,13 @@ jobs:
         uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
         with:
           images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+          # Raw tags from the resolved version: type=semver derives from
+          # GITHUB_REF, which is main in both trigger paths, so it never
+          # matched since the workflow moved to workflow_run gating.
           tags: |
-            type=semver,pattern={{version}}
-            type=semver,pattern={{major}}.{{minor}}
-            type=semver,pattern={{major}}
+            type=raw,value=${{ steps.version.outputs.VERSION_NUM }}
+            type=raw,value=${{ steps.version.outputs.VERSION_MAJOR_MINOR }}
+            type=raw,value=${{ steps.version.outputs.VERSION_MAJOR }}
             type=raw,value=latest
 
       - name: Build and push multi-arch image
