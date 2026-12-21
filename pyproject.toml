@@ -1,6 +1,6 @@
 [project]
 name = "aviationwx-archiver"
-version = "1.9.2"
+version = "1.9.3"
 description = "Archives webcam images from AviationWX.org"
 requires-python = ">=3.14"
 
